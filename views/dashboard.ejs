@@ -1,0 +1,7 @@
+<% const content = `
+  <h2>Dashboard</h2>
+  <p>Welcome, ${user ? user.username : ''}!</p>
+  <p>This page is protected. You must be logged in to see it.</p>
+`; %>
+
+<%- include('layout', { title: 'Dashboard', body: content }) %>

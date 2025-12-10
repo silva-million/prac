@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title || 'Auth App' %></title>
+</head>
+<body>
+  <header>
+    <h1>Auth App</h1>
+    <nav>
+      <a href="/">Home</a>
+      <% if (!currentUserId) { %>
+        | <a href="/register">Register</a>
+        | <a href="/login">Login</a>
+      <% } else { %>
+        | <a href="/dashboard">Dashboard</a>
+        <form action="/logout" method="POST" style="display:inline;">
+          <button type="submit">Logout</button>
+        </form>
+      <% } %>
+    </nav>
+    <hr />
+  </header>
+
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>
